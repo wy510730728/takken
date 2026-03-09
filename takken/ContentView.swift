@@ -8,14 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var quiz = QuizViewModel()
+    private var storage = StorageManager.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        HomeView()
+            .environment(quiz)
+            .environment(storage)
+            .onAppear {
+                quiz.loadQuestions()
+            }
     }
 }
 
